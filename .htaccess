@@ -1,0 +1,16 @@
+RewriteEngine On
+RewriteBase /campblazer/
+
+# Allow access to all files
+<FilesMatch "\.(html|js|css|json|png|jpg|jpeg|gif|svg|ico)$">
+    Require all granted
+</FilesMatch>
+
+# Enable directory browsing for development
+Options +Indexes +FollowSymLinks
+
+# Set default document
+DirectoryIndex index.html
+
+# Prevent 404 errors for missing files
+ErrorDocument 404 /campblazer/index.html
